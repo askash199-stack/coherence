@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cognitive Coherence (CC) — Self-Help Starter</title>
+  <style>
+    :root {
+      --bg: #f4f7f5;
+      --card: #ffffff;
+      --text: #16211e;
+      --muted: #51625c;
+      --accent: #1b6b58;
+      --accent-soft: #e4f1ed;
+      --border: #d8e2de;
+      --warn-bg: #fff8e6;
+      --warn-border: #ebd088;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 24px 16px 48px;
+    }
+
+    .container {
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.75rem;
+      line-height: 1.25;
+    }
+
+    .subtitle {
+      margin: 0 0 20px;
+      color: var(--muted);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      margin: 0 0 8px;
+      font-size: 1.15rem;
+    }
+
+    .tag-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .tag-btn {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 9px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .tag-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    ol {
+      margin: 10px 0 16px;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    .timer-panel {
+      background: var(--accent-soft);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .timer-readout {
+      font-size: 1.4rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button.btn {
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    button.btn.secondary {
+      background: #ffffff;
+      color: var(--accent);
+    }
+
+    .disclaimer {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      font-size: 0.9rem;
+    }
+
+    .disclaimer strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <span class="badge">Cognitive Coherence (CC) • Single-App Starter</span>
+    <h1>Cognitive Coherence</h1>
+    <p class="subtitle">Pick a situation tag below to automatically load a self-guided exercise mapped from free public self-help guides.</p>
+
+    <section class="card" aria-labelledby="tags-heading">
+      <h2 id="tags-heading">1. Choose What Fits Right Now</h2>
+      <div class="tag-grid" id="tagButtons" role="group" aria-label="Situation tags"></div>
+    </section>
+
+    <section class="card" id="exerciseCard" aria-live="polite"></section>
+
+    <aside class="disclaimer" aria-label="Self-help boundary notice">
+      <strong>Educational Self-Help Boundary</strong>
+      Cognitive Coherence (CC) is an educational self-help starter using concepts from public guides for everyday routines and reflection. It does not provide medical advice, diagnosis, or clinical therapy.
+    </aside>
+  </main>
+
+  <script id="cc-modules-data" type="application/json">
+    [
+      {
+        "id": "overwhelmed",
+        "tag": "Overwhelmed / Stressed",
+        "title": "Calm Reset & Grounding",
+        "source_note": "Mapped from WHO self-help stress skills & public stress-coping guides",
+        "seconds": 60,
+        "steps": [
+          "Pause for a breath and notice your feet resting on the floor.",
+          "Name 3 things you can see and 2 things you can physically touch right now.",
+          "Take slow, steady breaths until the 60-second timer finishes."
+        ]
+      },
+      {
+        "id": "stuck-starting",
+        "tag": "Stuck Starting a Task",
+        "title": "Unhook & Take One Tiny Step",
+        "source_note": "Mapped from WHO behavioral activation & public task-chunking habits",
+        "seconds": 120,
+        "steps": [
+          "Notice the thought or friction slowing you down without arguing with it.",
+          "Shrink the task to a single 2-minute starting action.",
+          "Do only that tiny starting action while the timer runs."
+        ]
+      },
+      {
+        "id": "off-routine",
+        "tag": "Off Routine / Low Energy",
+        "title": "Gentle Daily Anchor",
+        "source_note": "Mapped from public mental well-being & daily routine self-care guides",
+        "seconds": 90,
+        "steps": [
+          "Drop all-or-nothing expectations for today and pick one simple anchor.",
+          "Drink a glass of water or step near natural light or fresh air.",
+          "Decide on one calm next thing you can manage at your current energy."
+        ]
+      },
+      {
+        "id": "unhooking-thoughts",
+        "tag": "Racing / Self-Critical Thoughts",
+        "title": "Name & Unhook From Thoughts",
+        "source_note": "Mapped from WHO unhooking skills & public self-care reflection guides",
+        "seconds": 90,
+        "steps": [
+          "Silently label the pattern: 'My mind is running a harsh or fast story right now.'",
+          "Step back slightly instead of treating every thought as a command or fact.",
+          "Bring attention back to one simple value or small action you choose next."
+        ]
+      },
+      {
+        "id": "worn-down-support",
+        "tag": "Worn Down / Need Support",
+        "title": "Gentle Rest & Reach-Out Check",
+        "source_note": "Mapped from public mental health self-care & support-boundary guides",
+        "seconds": 120,
+        "steps": [
+          "Check whether you need rest, a break from screens, or a low-pressure check-in with someone you trust.",
+          "Take a slow, unhurried pause while the timer runs without pushing yourself.",
+          "If stress or low mood keeps feeling heavy over time, consider reaching out to a qualified healthcare professional or local support line."
+        ]
+      }
+    ]
+  </script>
+
+  <script>
+    const ccModules = JSON.parse(document.getElementById("cc-modules-data").textContent);
+    const tagButtonsEl = document.getElementById("tagButtons");
+    const exerciseCardEl = document.getElementById("exerciseCard");
+
+    let activeModule = ccModules[0];
+    let remainingSeconds = activeModule.seconds;
+    let timerId = null;
+
+    function stopTimer() {
+      if (timerId) {
+        clearInterval(timerId);
+        timerId = null;
+      }
+    }
+
+    function formatTime(totalSec) {
+      const mins = Math.floor(totalSec / 60);
+      const secs = totalSec % 60;
+      return `${mins}:${String(secs).padStart(2, "0")}`;
+    }
+
+    function renderTags() {
+      tagButtonsEl.innerHTML = "";
+      ccModules.forEach((mod) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tag-btn" + (mod.id === activeModule.id ? " active" : "");
+        btn.textContent = mod.tag;
+        btn.addEventListener("click", () => selectModule(mod.id));
+        tagButtonsEl.appendChild(btn);
+      });
+    }
+
+    function renderExercise() {
+      const stepsHtml = activeModule.steps.map((s) => `<li>${s}</li>`).join("");
+      exerciseCardEl.innerHTML = `
+        <div class="meta">Matched Tag: <strong>${activeModule.tag}</strong> • ${activeModule.source_note}</div>
+        <h2>2. ${activeModule.title}</h2>
+        <ol>${stepsHtml}</ol>
+        <div class="timer-panel">
+          <div>
+            <div class="meta" style="margin:0;">Guided Timer</div>
+            <div class="timer-readout" id="ccTimerReadout">${formatTime(remainingSeconds)}</div>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn" id="ccStartPauseBtn">${timerId ? "Pause" : "Start Timer"}</button>
+            <button type="button" class="btn secondary" id="ccResetBtn">Reset</button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("ccStartPauseBtn").addEventListener("click", () => {
+        if (timerId) {
+          stopTimer();
+          renderExercise();
+        } else {
+          timerId = setInterval(() => {
+            if (remainingSeconds > 0) {
+              remainingSeconds -= 1;
+              const readout = document.getElementById("ccTimerReadout");
+              if (readout) readout.textContent = formatTime(remainingSeconds);
+            } else {
+              stopTimer();
+              renderExercise();
+            }
+          }, 1000);
+          renderExercise();
+        }
+      });
+
+      document.getElementById("ccResetBtn").addEventListener("click", () => {
+        stopTimer();
+        remainingSeconds = activeModule.seconds;
+        renderExercise();
+      });
+    }
+
+    function selectModule(id) {
+      const found = ccModules.find((m) => m.id === id);
+      if (!found) return;
+      stopTimer();
+      activeModule = found;
+      remainingSeconds = found.seconds;
+      renderTags();
+      renderExercise();
+    }
+
+    renderTags();
+    renderExercise();
+  </script>
+</body>
+</html>
